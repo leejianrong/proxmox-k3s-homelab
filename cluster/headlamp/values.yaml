@@ -1,0 +1,10 @@
+# Headlamp chart 0.47.0. The dashboard itself gets no cluster permissions:
+# each user signs in with their own token.
+clusterRoleBinding:
+  create: false
+resources:
+  requests:
+    cpu: 25m
+    memory: 64Mi
+  limits:
+    memory: 256Mi
