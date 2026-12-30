@@ -7,7 +7,8 @@ archive/
 *.key
 *.pem
 id_*
-*token*
+*-token
+*.token
 kubeconfig*
 *.kubeconfig
 k3s.yaml
