@@ -1,6 +1,6 @@
 # Useful commands
 
-Run these on the K3s server node.
+Run these on `k3s-server-01`.
 
 | Command | Purpose |
 |---|---|
