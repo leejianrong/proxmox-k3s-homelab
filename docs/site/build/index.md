@@ -1,8 +1,8 @@
 # Build order
 
-1. Proxmox and SSH
-2. Ubuntu template and VMs
-3. Install K3s
+1. [Proxmox and SSH](proxmox.md)
+2. [Ubuntu template and VMs](vms.md)
+3. [Install K3s](k3s.md)
 4. Remote kubectl and Helm
 5. First app and ingress
 6. Argo CD and secrets

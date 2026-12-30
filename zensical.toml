@@ -12,7 +12,7 @@ site_dir = "site"
 extra_css = ["assets/extra.css"]
 nav = [
   { "Home" = "index.md" },
-  { "Build" = ["build/index.md"] },
+  { "Build" = ["build/index.md", "build/proxmox.md", "build/vms.md", "build/k3s.md"] },
   { "Operate" = ["operate/commands.md", "operate/claude-access.md"] },
   { "Concepts" = ["concepts/index.md"] },
 ]
