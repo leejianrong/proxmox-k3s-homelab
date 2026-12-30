@@ -1,0 +1,53 @@
+:root {
+  --md-primary-fg-color: #14222e;
+  --md-primary-bg-color: #ffffff;
+  --md-accent-fg-color: #0b6a77;
+  --host-workstation: #6a48b5;
+  --host-proxmox: #9a4a06;
+  --host-server: #1d59b3;
+  --host-worker: #1c6e3f;
+}
+[data-md-color-scheme="default"] { --md-typeset-a-color: #0b6a77; }
+[data-md-color-scheme="slate"] {
+  --md-primary-fg-color: #0a0f14;
+  --md-accent-fg-color: #66cbd8;
+  --md-typeset-a-color: #66cbd8;
+  --host-workstation: #bda6f5;
+  --host-proxmox: #f0b069;
+  --host-server: #8cbcf7;
+  --host-worker: #7fd3a0;
+}
+
+/* Machine labels: add a class and a title to a code block, for example
+   ```bash { .server title="k3s-server-01" } */
+.workstation { --host: var(--host-workstation); }
+.proxmox { --host: var(--host-proxmox); }
+.server { --host: var(--host-server); }
+.worker { --host: var(--host-worker); }
+.md-typeset .highlight:is(.workstation, .proxmox, .server, .worker) .filename {
+  border-top: 3px solid var(--host);
+  color: var(--host);
+  font-weight: 600;
+}
+
+/* Dark header in both colour schemes. */
+.md-header, .md-tabs {
+  background-color: var(--md-primary-fg-color);
+  color: var(--md-primary-bg-color);
+}
+.md-header .md-search__button {
+  background-color: #ffffff1a;
+  color: var(--md-primary-bg-color);
+}
+
+.machines { display: flex; flex-wrap: wrap; gap: .6rem; margin: .6rem 0; }
+.machine {
+  flex: 1 1 9rem;
+  border: 1px solid var(--md-default-fg-color--lightest);
+  border-top: 4px solid var(--host);
+  border-radius: .3rem;
+  padding: .5rem .7rem;
+  font-family: var(--md-code-font-family);
+  font-size: .68rem;
+}
+.machine strong { display: block; color: var(--host); }

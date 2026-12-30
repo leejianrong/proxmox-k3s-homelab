@@ -17,5 +17,5 @@ age.txt
 # Local tooling and build output
 .claude/
 .venv/
-site/
+/site/
 __pycache__/
