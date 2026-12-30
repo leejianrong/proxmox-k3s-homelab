@@ -35,17 +35,23 @@ read-only login that cannot see Secrets.
 ## Open it
 
 ```bash { .workstation title="workstation" }
-kubectl --context k3s-homelab -n headlamp port-forward service/headlamp 4466:80
+make headlamp
 ```
 
-In a second terminal, make a login token that lasts eight hours:
+In a second terminal, make a login token:
 
 ```bash { .workstation title="workstation" }
-kubectl --context k3s-homelab -n headlamp create token headlamp-viewer --duration=8h
+make headlamp-token
 ```
 
-Open <http://localhost:4466> and paste the token. Press `Ctrl+C` in the first
-terminal to close the tunnel.
+Open the address that the first command printed and paste the token. Press
+`Ctrl+C` in the first terminal to close the tunnel.
+
+A token lasts eight hours. After that, make a new one. For a longer one, run
+`make headlamp-token FOR=24h`. A longer token is a bigger risk if it leaks.
+
+With `wl-clipboard` installed (`sudo apt install wl-clipboard`), the token goes
+to the clipboard and does not show on screen.
 
 !!! warning "Keep the token private"
 

@@ -22,15 +22,10 @@ and public access are still to do. The docs site is not live yet.
 - [scripts/](scripts/): helper scripts
 - [config/](config/): configuration used on the nodes
 
-## Checks
+## Commands
 
-Turn on the pre-push checks once per clone:
-
-```bash
-git config core.hooksPath .githooks
-```
-
-`scripts/check.sh` runs the same checks by hand.
+Run `make` to list them. Turn on the pre-push checks once per clone with
+`make hooks`, and run the same checks by hand with `make check`.
 
 ## License
 
