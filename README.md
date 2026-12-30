@@ -18,7 +18,8 @@ and public access are still to do. The docs site is not live yet.
 - [PLAN.md](PLAN.md): what is being built and why
 - [SLICES.md](SLICES.md): the order of work
 - [docs/adr/](docs/adr/): decisions and the options rejected
-- [docs/reference/](docs/reference/): how the setup works today
+- [docs/site/](docs/site/): the step-by-step reference
+- [scripts/](scripts/): helper scripts
 - [config/](config/): configuration used on the nodes
 
 ## License

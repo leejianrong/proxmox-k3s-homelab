@@ -8,7 +8,8 @@ The main use is following the steps again later.
 
 ## Decision
 Build with Zensical, pinned with `uv`, and deploy to GitHub Pages from GitHub
-Actions. Pages follow the build order. A broken build leaves the old site up.
+Actions, from `docs/site/`, because Zensical publishes everything under its
+source folder. Tabs are Home, Build, Operate and Concepts. Pages follow the build order. A broken build leaves the old site up.
 
 ## Alternatives considered
 | Option | Why not |

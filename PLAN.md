@@ -80,15 +80,18 @@ The first reader wins: the docs are a reference to follow, not a diary.
 
 ## Implementation decisions
 
-- Layout: `docs/` (site), `config/` (node files), `cluster/` (what Argo CD
+- Layout: `docs/site/` (site), `docs/adr/` (decisions), `config/` (node files), `cluster/` (what Argo CD
   applies), `scripts/` (checks), `archive/` (private, not in git).
 - Scripts are Bash with `set -euo pipefail` and pass shellcheck.
 - `kubectl` contexts are `k3s-homelab` and `k3s-local`. The homelab is never
   the silent default.
-- I write the files and run read-only checks. The owner runs anything that needs
+- I write the files and run read-only checks through a
+  limited login (no `sudo`, no Secrets, no Proxmox). The owner runs anything that needs
   `sudo` or changes Proxmox. I apply cluster changes the owner approves.
-- Docs use simple technical English. Each reference page says whether its steps
-  were verified on the real cluster.
+- Docs use simple technical English and have no status labels. Steps are checked
+  on the real cluster before they are written.
+- The site has Home, Build, Operate and Concepts. Concepts stays empty until the
+  owner asks for topics. Its source is `docs/site/`; decision records stay out.
 
 ## Testing approach
 

@@ -21,7 +21,7 @@ move their own apps once V9 is done.
 #### End-to-end
 
 - A push to `main` updates the public site
-- The pages cover Proxmox, SSH, VMs and K3s install, each marked verified or not
+- The pages cover Proxmox, SSH, VMs and K3s install, with no status labels
 
 #### Integration
 

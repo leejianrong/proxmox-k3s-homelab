@@ -1,0 +1,58 @@
+# Read-only cluster login for the Claude Code agent. No access to Secrets.
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: claude-access
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: claude-view
+  namespace: claude-access
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: claude-view-token
+  namespace: claude-access
+  annotations:
+    kubernetes.io/service-account.name: claude-view
+type: kubernetes.io/service-account-token
+---
+# The built-in "view" role does not cover cluster-wide objects.
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: claude-view-cluster
+rules:
+  - apiGroups: [""]
+    resources: [nodes, namespaces, persistentvolumes]
+    verbs: [get, list, watch]
+  - apiGroups: [storage.k8s.io]
+    resources: [storageclasses]
+    verbs: [get, list, watch]
+  - apiGroups: [metrics.k8s.io]
+    resources: [nodes, pods]
+    verbs: [get, list]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: claude-view
+subjects:
+  - {kind: ServiceAccount, name: claude-view, namespace: claude-access}
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: view
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: claude-view-cluster
+subjects:
+  - {kind: ServiceAccount, name: claude-view, namespace: claude-access}
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: claude-view-cluster

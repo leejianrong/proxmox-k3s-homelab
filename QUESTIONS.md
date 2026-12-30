@@ -11,6 +11,8 @@ None.
 
 | ID | Question | Status | Answer or default | Landed |
 |----|----------|--------|-------------------|--------|
+| F17 | Docs design | DECIDED | Mock-up approved; no status labels; tabs Home, Build, Operate, Concepts; no decisions page | PLAN |
+| F18 | Agent access to nodes | DECIDED | Limited SSH user and read-only kubectl | PLAN |
 | F1 | Public or private repo? | DECIDED | Public, scrubbed before commit | PLAN R7 |
 | F2 | Commit chat transcripts? | DECIDED | No; `archive/` is gitignored | PLAN |
 | F3 | Site purpose | DECIDED | Reference to follow step by step | ADR-0007 |
