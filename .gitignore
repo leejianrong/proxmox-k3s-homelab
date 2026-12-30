@@ -1,0 +1,21 @@
+# Private notes and chat transcripts
+archive/
+
+# Secrets: never commit
+.env
+.env.*
+*.key
+*.pem
+id_*
+*token*
+kubeconfig*
+*.kubeconfig
+k3s.yaml
+age.txt
+*secret*.plain.yaml
+
+# Local tooling and build output
+.claude/
+.venv/
+site/
+__pycache__/
