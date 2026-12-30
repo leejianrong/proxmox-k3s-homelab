@@ -3,7 +3,7 @@
 1. [Proxmox and SSH](proxmox.md)
 2. [Ubuntu template and VMs](vms.md)
 3. [Install K3s](k3s.md)
-4. Remote kubectl and Helm
+4. [Remote kubectl](kubectl.md) and Helm
 5. First app and ingress
 6. Argo CD and secrets
 7. Data services

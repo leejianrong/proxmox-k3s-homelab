@@ -22,6 +22,16 @@ and public access are still to do. The docs site is not live yet.
 - [scripts/](scripts/): helper scripts
 - [config/](config/): configuration used on the nodes
 
+## Checks
+
+Turn on the pre-push checks once per clone:
+
+```bash
+git config core.hooksPath .githooks
+```
+
+`scripts/check.sh` runs the same checks by hand.
+
 ## License
 
 MIT
