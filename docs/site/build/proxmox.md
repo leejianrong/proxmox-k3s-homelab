@@ -7,6 +7,7 @@ network, with no monitor or keyboard.
 
 | Item | Value used here |
 |---|---|
+| Proxmox VE | 9.3 |
 | Machine | Intel Core i7 (9th generation), 32 GB RAM, 1 TB SSD, wired network |
 | Network | `192.168.8.0/24`, gateway and DNS `192.168.8.1` |
 | Host name | `pve01.home.arpa` |
@@ -89,13 +90,20 @@ Check that `ssh pve01` and `ssh pve01-root` both work before you go on.
     settings. Without a session or a monitor, you cannot repair a mistake.
 
 ```bash { .proxmox title="pve01" }
-cat > /etc/ssh/sshd_config.d/10-keys-only.conf <<'CONF'
+cat > /etc/ssh/sshd_config.d/00-homelab-hardening.conf <<'CONF'
+Port 22
+PermitRootLogin prohibit-password
+PubkeyAuthentication yes
 PasswordAuthentication no
 KbdInteractiveAuthentication no
-PermitRootLogin prohibit-password
+PermitEmptyPasswords no
+X11Forwarding no
 CONF
 sshd -t && systemctl reload ssh
 ```
+
+SSH uses the first value it reads for a setting, so the `00-` at the start of the
+file name makes this file win over later ones.
 
 ```bash { .workstation title="workstation" }
 ssh pve01 true && ssh pve01-root true && echo "key login works"
