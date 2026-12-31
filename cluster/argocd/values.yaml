@@ -1,0 +1,29 @@
+# Argo CD, chart argo-cd 10.21.2. Private: reached through kubectl port-forward only.
+dex:
+  enabled: false # no single sign-on; one admin user
+notifications:
+  enabled: false # alerts come with the observability work
+applicationSet:
+  replicas: 0
+
+configs:
+  params:
+    # Plain HTTP inside the cluster. The port-forward is already encrypted.
+    server.insecure: true
+
+controller:
+  resources:
+    requests: {cpu: 100m, memory: 256Mi}
+    limits: {memory: 768Mi}
+server:
+  resources:
+    requests: {cpu: 25m, memory: 96Mi}
+    limits: {memory: 256Mi}
+repoServer:
+  resources:
+    requests: {cpu: 50m, memory: 128Mi}
+    limits: {memory: 512Mi}
+redis:
+  resources:
+    requests: {cpu: 25m, memory: 32Mi}
+    limits: {memory: 128Mi}
