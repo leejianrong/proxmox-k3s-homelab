@@ -1,0 +1,25 @@
+# The operator that runs every Postgres cluster.
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: cloudnative-pg
+  namespace: argocd
+spec:
+  project: default
+  sources:
+    - repoURL: https://cloudnative-pg.github.io/charts
+      chart: cloudnative-pg
+      targetRevision: 0.30.0
+      helm:
+        releaseName: cnpg
+        valueFiles: [$values/cluster/cloudnative-pg/values.yaml]
+    - repoURL: https://github.com/leejianrong/proxmox-k3s-homelab
+      targetRevision: main
+      ref: values
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: cnpg-system
+  syncPolicy:
+    automated: {prune: true, selfHeal: true}
+    # The CRDs are too large for a client-side apply.
+    syncOptions: [ServerSideApply=true]
