@@ -1,0 +1,12 @@
+node-name: k3s-server-01
+node-ip: 192.168.8.20
+advertise-address: 192.168.8.20
+tls-san:
+  - 192.168.8.20
+cluster-cidr: 10.42.0.0/16
+service-cidr: 10.43.0.0/16
+cluster-domain: cluster.local
+flannel-backend: vxlan
+write-kubeconfig-mode: "0600"
+secrets-encryption: true
+agent-token-file: /etc/rancher/k3s/agent-token

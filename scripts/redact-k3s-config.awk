@@ -2,7 +2,7 @@
 BEGIN {
   n = split("write-kubeconfig-mode tls-san node-ip node-name server secrets-encryption disable " \
             "node-label node-taint cluster-cidr service-cidr flannel-backend flannel-iface " \
-            "cluster-init advertise-address bind-address", k, " ")
+            "cluster-init advertise-address bind-address cluster-domain token-file agent-token-file", k, " ")
   for (i = 1; i <= n; i++) safe[k[i]] = 1
 }
 /^[[:space:]]*(#|$)/ { next }

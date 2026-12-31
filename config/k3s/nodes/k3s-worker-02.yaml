@@ -1,0 +1,4 @@
+server: https://192.168.8.20:6443
+token-file: /etc/rancher/k3s/join-token
+node-name: k3s-worker-02
+node-ip: 192.168.8.31
