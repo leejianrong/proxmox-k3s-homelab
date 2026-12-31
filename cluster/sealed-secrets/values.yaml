@@ -1,0 +1,13 @@
+# The name kubeseal looks for, so it needs no extra flags.
+fullnameOverride: sealed-secrets-controller
+
+# One key, so one backup stays complete. The default makes a new key every
+# 30 days, and each new key would need backing up again.
+keyrenewperiod: "0"
+
+resources:
+  requests:
+    cpu: 25m
+    memory: 32Mi
+  limits:
+    memory: 128Mi

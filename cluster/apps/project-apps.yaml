@@ -1,0 +1,17 @@
+# What an app repo may touch. An app repo controls what Argo CD applies for it,
+# so it only gets its own namespace. Add each new app to all three lists.
+apiVersion: argoproj.io/v1alpha1
+kind: AppProject
+metadata:
+  name: apps
+  namespace: argocd
+  annotations:
+    argocd.argoproj.io/sync-wave: "-1"
+spec:
+  sourceRepos:
+    - https://github.com/leejianrong/guestbook
+  destinations:
+    - server: https://kubernetes.default.svc
+      namespace: guestbook
+  clusterResourceWhitelist:
+    - {group: "", kind: Namespace, name: guestbook}

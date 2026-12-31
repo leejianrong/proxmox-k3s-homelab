@@ -7,7 +7,7 @@ FOR ?= 8h
 URL ?= http://guestbook.home.arpa/api/messages
 TIME ?= 90
 
-.PHONY: help status headlamp headlamp-token verify node-health node-config tunnel-test tunnel-test-down rollout-check argocd argocd-password argocd-install docs docs-build check hooks
+.PHONY: help status headlamp headlamp-token verify node-health node-config tunnel-test tunnel-test-down rollout-check argocd argocd-password argocd-install sealed-key-backup sealed-key-check sealed-key-restore docs docs-build check hooks
 
 help: ## List the commands
 	@awk -F':.*## ' '/^[a-z0-9-]+:.*## /{printf "  make %-18s %s\n", $$1, $$2}' $(MAKEFILE_LIST)
@@ -51,6 +51,15 @@ argocd-install: ## Install Argo CD and point it at cluster/apps/ on GitHub
 	  --version 10.21.2 -n argocd --create-namespace -f cluster/argocd/values.yaml \
 	  --kube-context $(CONTEXT) --wait
 	kubectl --context $(CONTEXT) apply -f cluster/root.yaml
+
+sealed-key-backup: ## Save the Sealed Secrets key to Dopbase
+	@scripts/sealed-key.sh backup
+
+sealed-key-check: ## Prove the saved key opens a new SealedSecret
+	@scripts/sealed-key.sh check
+
+sealed-key-restore: ## Put the saved key into a rebuilt cluster
+	@scripts/sealed-key.sh restore
 
 docs: ## Preview the docs site on this PC
 	@scripts/docs-serve.sh

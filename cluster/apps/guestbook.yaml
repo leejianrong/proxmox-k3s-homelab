@@ -5,11 +5,25 @@ metadata:
   name: guestbook
   namespace: argocd
 spec:
-  project: default
+  project: apps
   source:
     repoURL: https://github.com/leejianrong/guestbook
     targetRevision: main
     path: deploy/overlays/home
+    kustomize:
+      patches:
+        # Set here so the app repo cannot loosen pod security or delete the
+        # namespace along with its database.
+        - target: {kind: Namespace, name: guestbook}
+          patch: |
+            apiVersion: v1
+            kind: Namespace
+            metadata:
+              name: guestbook
+              labels:
+                pod-security.kubernetes.io/enforce: restricted
+              annotations:
+                argocd.argoproj.io/sync-options: Prune=false,Delete=false
   destination:
     server: https://kubernetes.default.svc
     namespace: guestbook
