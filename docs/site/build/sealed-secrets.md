@@ -58,3 +58,9 @@ Once the controller is running:
 ```bash
 make sealed-key-restore
 ```
+
+## What not to seal
+
+Seal only values that work inside the cluster, such as database passwords. A token
+that works from the internet (Cloudflare Tunnel, R2, a bot or a paid service) stays
+in Dopbase and is created in the cluster by a script, so it is never in git.

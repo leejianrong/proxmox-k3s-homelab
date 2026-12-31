@@ -1,0 +1,17 @@
+# Pod security, resource limits and network rules for each namespace.
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: security
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/leejianrong/proxmox-k3s-homelab
+    targetRevision: main
+    path: cluster/security
+  destination:
+    server: https://kubernetes.default.svc
+  syncPolicy:
+    automated: {prune: true, selfHeal: true}
+    retry: {limit: 5, backoff: {duration: 30s, factor: 2}}

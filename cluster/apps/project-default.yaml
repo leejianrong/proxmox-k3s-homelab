@@ -1,0 +1,19 @@
+# For platform entries. Only these sources may deploy with full access.
+apiVersion: argoproj.io/v1alpha1
+kind: AppProject
+metadata:
+  name: default
+  namespace: argocd
+  annotations:
+    argocd.argoproj.io/sync-wave: "-1"
+    argocd.argoproj.io/sync-options: Prune=false,Delete=false
+spec:
+  sourceRepos:
+    - https://github.com/leejianrong/proxmox-k3s-homelab
+    - https://kubernetes-sigs.github.io/headlamp/
+    - https://bitnami.github.io/sealed-secrets
+  destinations:
+    - server: https://kubernetes.default.svc
+      namespace: "*"
+  clusterResourceWhitelist:
+    - {group: "*", kind: "*"}

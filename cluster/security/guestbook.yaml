@@ -1,0 +1,24 @@
+# Applies only to containers that set nothing themselves.
+apiVersion: v1
+kind: LimitRange
+metadata:
+  name: defaults
+  namespace: guestbook
+spec:
+  limits:
+    - type: Container
+      defaultRequest: {cpu: 25m, memory: 64Mi}
+      default: {memory: 256Mi}
+---
+# The most this namespace can take from the cluster.
+apiVersion: v1
+kind: ResourceQuota
+metadata:
+  name: ceiling
+  namespace: guestbook
+spec:
+  hard:
+    pods: "12"
+    requests.cpu: "1"
+    requests.memory: 1Gi
+    limits.memory: 3Gi

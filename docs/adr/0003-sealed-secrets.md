@@ -46,3 +46,15 @@ first rotation.
 - If not, decide then: wait, or move to SOPS with age, which has post-quantum
   keys but needs an Argo CD plugin. Do not run an unmerged build.
 
+
+## What goes in git
+Anything committed here can be read by whoever breaks the key, at any later time.
+
+- **Sealed in git:** values that only work inside the cluster, such as database
+  passwords and an app's own codes.
+- **Dopbase and a script, never git:** values that work from the internet, such as
+  the Cloudflare Tunnel token, R2 keys, bot tokens, webhooks and paid service
+  keys.
+
+Give every token the fewest permissions it can have. Keep one backup copy that the
+R2 keys cannot delete.
