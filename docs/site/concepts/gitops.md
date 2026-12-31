@@ -36,7 +36,7 @@ so the cluster needs no open port for this.
 
 ```mermaid
 flowchart TD
-  a[Edit and commit] -->|push, after checks on your PC| b[main branch on GitHub]
+  a[Edit and commit] -->|pull request with passing checks| b[main branch on GitHub]
   b -->|Argo CD asks every few minutes| c[Argo CD compares git with the cluster]
   c -->|applies what differs| d[Cluster matches git]
 ```
@@ -44,8 +44,9 @@ flowchart TD
 It works the other way too. If you change a managed object by hand, for example by
 scaling a Deployment, Argo CD puts it back to what git says.
 
-GitHub's checks run at the same time and do not hold Argo CD back. A commit on
-`main` is applied even if a check fails on GitHub, so run `make check` before you push.
+Argo CD does not look at check results. It is GitHub that keeps a failing change
+out: `main` only takes a pull request whose checks have passed. See
+[Make a change](../operate/changes.md).
 
 ## How Argo CD knows what to run
 
