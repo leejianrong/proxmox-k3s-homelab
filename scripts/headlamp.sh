@@ -3,6 +3,7 @@
 #   scripts/headlamp.sh open
 #   scripts/headlamp.sh token [duration]   (default 8h)
 set -euo pipefail
+export KUBECONFIG="${KUBECONFIG:-$HOME/.kube/config}"
 CONTEXT=k3s-homelab
 here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 

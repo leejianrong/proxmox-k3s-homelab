@@ -5,14 +5,23 @@ export KUBECONFIG ?= $(HOME)/.kube/config
 CONTEXT := k3s-homelab
 FOR ?= 8h
 
-.PHONY: help status headlamp headlamp-token headlamp-install docs docs-build check hooks
+.PHONY: help status headlamp headlamp-token headlamp-install verify node-health node-config tunnel-test tunnel-test-down docs docs-build check hooks
 
 help: ## List the commands
-	@awk -F':.*## ' '/^[a-z-]+:.*## /{printf "  make %-18s %s\n", $$1, $$2}' $(MAKEFILE_LIST)
+	@awk -F':.*## ' '/^[a-z0-9-]+:.*## /{printf "  make %-18s %s\n", $$1, $$2}' $(MAKEFILE_LIST)
 
 status: ## Show the homelab nodes and any pod that is not running
 	@kubectl --context $(CONTEXT) get nodes
 	@kubectl --context $(CONTEXT) get pods -A --field-selector=status.phase!=Running,status.phase!=Succeeded
+
+verify: ## Check nodes, DNS and pod traffic (makes temporary pods)
+	@scripts/verify-cluster.sh
+
+node-health: ## Check disk, memory and services on each node
+	@scripts/node-health.sh
+
+node-config: ## Save each node's K3s config to git (asks for sudo)
+	@scripts/capture-node-config.sh
 
 headlamp: ## Open the Headlamp tunnel
 	@scripts/headlamp.sh open
@@ -25,6 +34,12 @@ headlamp-install: ## Install or update Headlamp on the homelab
 	  --version 0.47.0 -n headlamp --create-namespace -f cluster/headlamp/values.yaml \
 	  --kube-context $(CONTEXT) --wait
 	kubectl --context $(CONTEXT) apply -f cluster/headlamp/viewer-rbac.yaml
+
+tunnel-test: ## Publish a throwaway public page for two hours
+	@scripts/tunnel-test.sh up
+
+tunnel-test-down: ## Remove the throwaway page
+	@scripts/tunnel-test.sh down
 
 docs: ## Preview the docs site on this PC
 	@scripts/docs-serve.sh
