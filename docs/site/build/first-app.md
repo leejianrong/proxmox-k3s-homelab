@@ -62,6 +62,8 @@ kubectl --context k3s-homelab -n guestbook rollout status deploy/guestbook
 kubectl --context k3s-homelab -n guestbook get pods -o wide
 ```
 
+After this first time, [Argo CD](argocd.md) deploys new versions from git.
+
 ## Update it with no dropped requests
 
 In the homelab repo, start sending requests:

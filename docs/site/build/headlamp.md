@@ -18,18 +18,10 @@ helm version --short
 
 ## Install Headlamp
 
-Run from the repo root.
+[Argo CD](argocd.md) installs it from `cluster/apps/headlamp.yaml`, so there is
+nothing to run. To change it, edit the files in `cluster/headlamp/` and push.
 
-```bash { .workstation title="workstation" }
-helm upgrade --install headlamp headlamp \
-  --repo https://kubernetes-sigs.github.io/headlamp/ --version 0.47.0 \
-  --namespace headlamp --create-namespace \
-  --values cluster/headlamp/values.yaml \
-  --kube-context k3s-homelab --wait
-kubectl --context k3s-homelab apply -f cluster/headlamp/viewer-rbac.yaml
-```
-
-The first command gives Headlamp no permissions of its own. The second makes a
+`values.yaml` gives Headlamp no permissions of its own. `viewer-rbac.yaml` makes a
 read-only login that cannot see Secrets.
 
 ## Open it

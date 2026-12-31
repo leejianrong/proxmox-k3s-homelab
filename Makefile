@@ -7,7 +7,7 @@ FOR ?= 8h
 URL ?= http://guestbook.home.arpa/api/messages
 TIME ?= 90
 
-.PHONY: help status headlamp headlamp-token headlamp-install verify node-health node-config tunnel-test tunnel-test-down rollout-check argocd argocd-password argocd-install docs docs-build check hooks
+.PHONY: help status headlamp headlamp-token verify node-health node-config tunnel-test tunnel-test-down rollout-check argocd argocd-password argocd-install docs docs-build check hooks
 
 help: ## List the commands
 	@awk -F':.*## ' '/^[a-z0-9-]+:.*## /{printf "  make %-18s %s\n", $$1, $$2}' $(MAKEFILE_LIST)
@@ -30,12 +30,6 @@ headlamp: ## Open the Headlamp tunnel
 
 headlamp-token: ## Copy a login token (FOR=24h to change how long it lasts)
 	@scripts/headlamp.sh token $(FOR)
-
-headlamp-install: ## Install or update Headlamp on the homelab
-	helm upgrade --install headlamp headlamp --repo https://kubernetes-sigs.github.io/headlamp/ \
-	  --version 0.47.0 -n headlamp --create-namespace -f cluster/headlamp/values.yaml \
-	  --kube-context $(CONTEXT) --wait
-	kubectl --context $(CONTEXT) apply -f cluster/headlamp/viewer-rbac.yaml
 
 tunnel-test: ## Publish a throwaway public page for two hours
 	@scripts/tunnel-test.sh up
