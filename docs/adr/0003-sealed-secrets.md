@@ -34,7 +34,7 @@ Every three months. First one due by 2027-03-31.
    again.
 
 Step 1 is the one that protects: old ciphertext stays in git history, and a new
-key does nothing for it. Steps 2 to 5 have not been run yet.
+key does nothing for it. Steps 2 and 5 have not been run yet.
 
 ## Post-quantum
 Sealed Secrets 0.41.2 uses RSA-OAEP (4096-bit) with AES-256-GCM, and RSA is not
