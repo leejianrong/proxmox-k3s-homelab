@@ -1,13 +1,14 @@
 # What to scrape beyond the cluster's own parts.
+# The guestbook's Services carry no labels, so this selects its pods.
 apiVersion: monitoring.coreos.com/v1
-kind: ServiceMonitor
+kind: PodMonitor
 metadata:
   name: guestbook
   namespace: monitoring
 spec:
   namespaceSelector: {matchNames: [guestbook]}
   selector: {matchLabels: {app: guestbook}}
-  endpoints:
+  podMetricsEndpoints:
     - port: internal
 ---
 apiVersion: monitoring.coreos.com/v1
