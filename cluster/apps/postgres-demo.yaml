@@ -1,0 +1,20 @@
+# A sample database, to prove the operator, restarts and (later) backups.
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: postgres-demo
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/leejianrong/proxmox-k3s-homelab
+    targetRevision: main
+    path: cluster/postgres-demo
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: db-demo
+  syncPolicy:
+    automated: {prune: true, selfHeal: true}
+    syncOptions: [SkipDryRunOnMissingResource=true]
+    # The operator may not be ready on the first try.
+    retry: {limit: 5, backoff: {duration: 30s, factor: 2}}

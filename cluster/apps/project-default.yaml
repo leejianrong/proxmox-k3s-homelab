@@ -12,6 +12,7 @@ spec:
     - https://github.com/leejianrong/proxmox-k3s-homelab
     - https://kubernetes-sigs.github.io/headlamp/
     - https://bitnami.github.io/sealed-secrets
+    - https://cloudnative-pg.github.io/charts
   destinations:
     - server: https://kubernetes.default.svc
       namespace: "*"
