@@ -31,7 +31,8 @@ the reason.
 | Rule | This repo | Guestbook |
 |---|---|---|
 | Pull request, squash merge only | yes | yes |
-| Checks that must pass | `check`, `build` | `test`, `secret-scan` |
+| Checks that must pass | `check`, `build` | `test`, `secret-scan`, `scan` |
+| CodeQL must report nothing serious | | yes |
 | No force push or deletion of `main` | yes | yes |
 | Release tags `v*` cannot be moved or deleted | | yes |
 | CI actions pinned to a commit, from an allowed list | yes | yes |
