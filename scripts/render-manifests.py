@@ -12,8 +12,14 @@ shutil.copytree("cluster", out / "plain", dirs_exist_ok=True)
 for value_file in out.glob("plain/*values*/**/*.yaml"):
     value_file.unlink()  # Helm settings, not manifests
 
-for path in sorted(pathlib.Path("cluster/apps").glob("*.yaml")):
-    spec = yaml.safe_load(path.read_text())["spec"]
+apps = [
+    doc
+    for path in sorted(pathlib.Path("cluster/apps").glob("*.yaml"))
+    for doc in yaml.safe_load_all(path.read_text())
+    if doc and doc["kind"] == "Application"
+]
+for app in apps:
+    name, spec = app["metadata"]["name"], app["spec"]
     for source in spec.get("sources", []):
         if "chart" not in source:
             continue
@@ -25,4 +31,4 @@ for path in sorted(pathlib.Path("cluster/apps").glob("*.yaml")):
              "--namespace", spec["destination"]["namespace"], *values],
             check=True, capture_output=True, text=True,
         ).stdout
-        (out / f"{path.stem}.yaml").write_text(rendered)
+        (out / f"{name}.yaml").write_text(rendered)
