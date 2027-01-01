@@ -7,7 +7,7 @@ FOR ?= 8h
 URL ?= http://guestbook.home.arpa/api/messages
 TIME ?= 90
 
-.PHONY: help status headlamp headlamp-token verify node-health node-config tunnel-test tunnel-test-down rollout-check argocd argocd-password argocd-install grafana grafana-password sealed-key-backup sealed-key-check sealed-key-restore docs docs-build check hooks
+.PHONY: help status headlamp headlamp-token verify node-health node-config tunnel-test tunnel-test-down rollout-check argocd argocd-password argocd-install grafana grafana-password sealed-key-backup sealed-key-check sealed-key-restore docs docs-build check scan hooks
 
 help: ## List the commands
 	@awk -F':.*## ' '/^[a-z0-9-]+:.*## /{printf "  make %-18s %s\n", $$1, $$2}' $(MAKEFILE_LIST)
@@ -75,6 +75,9 @@ docs-build: ## Build the docs site and fail on broken links
 
 check: docs-build ## Run the checks that CI runs
 	@scripts/check.sh
+
+scan: ## Scan manifests and charts for risky settings
+	@scripts/scan-manifests.sh
 
 hooks: ## Turn on the pre-push checks (once per clone)
 	git config core.hooksPath .githooks

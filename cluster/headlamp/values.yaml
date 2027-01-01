@@ -8,3 +8,6 @@ resources:
     memory: 64Mi
   limits:
     memory: 256Mi
+podSecurityContext:
+  runAsNonRoot: true
+  seccompProfile: {type: RuntimeDefault}
