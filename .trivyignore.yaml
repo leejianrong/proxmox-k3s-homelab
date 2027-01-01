@@ -1,0 +1,33 @@
+# Findings we accept, each limited to one file, with the reason. Review when the
+# chart is upgraded.
+misconfigurations:
+  - id: KSV-0041
+    paths: [cloudnative-pg.yaml]
+    statement: The operator creates each database's passwords and certificates.
+  - id: KSV-0041
+    paths: [sealed-secrets.yaml]
+    statement: Creating Secrets is what the controller is for.
+  - id: KSV-0041
+    paths: [prometheus.yaml]
+    statement: The Prometheus operator writes its configuration into Secrets.
+  - id: KSV-0053
+    paths: [cloudnative-pg.yaml]
+    statement: The operator grants its database pods this to manage themselves.
+  - id: KSV-0056
+    paths: [cloudnative-pg.yaml, prometheus.yaml]
+    statement: Operators create the Services for what they run.
+  - id: KSV-0114
+    paths: [cloudnative-pg.yaml, prometheus.yaml]
+    statement: Each operator keeps the certificate on its own webhook current.
+  - id: KSV-0009
+    paths: [prometheus.yaml]
+    statement: node-exporter measures the node's network.
+  - id: KSV-0010
+    paths: [prometheus.yaml]
+    statement: node-exporter measures the node's processes.
+  - id: KSV-0121
+    paths: [prometheus.yaml]
+    statement: node-exporter measures the node's disks, mounted read-only.
+  - id: KSV-0109
+    paths: [prometheus.yaml]
+    statement: A script in a ConfigMap names a PASSWORD variable; it holds no value.

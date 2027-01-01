@@ -52,6 +52,35 @@ prometheusOperator:
 
 kube-state-metrics:
   affinity: *workers
+  # The default list includes secrets, which would let it read every one.
+  collectors:
+    - certificatesigningrequests
+    - configmaps
+    - cronjobs
+    - daemonsets
+    - deployments
+    - endpointslices
+    - horizontalpodautoscalers
+    - ingresses
+    - jobs
+    - leases
+    - limitranges
+    - mutatingwebhookconfigurations
+    - namespaces
+    - networkpolicies
+    - nodes
+    - persistentvolumeclaims
+    - persistentvolumes
+    - poddisruptionbudgets
+    - pods
+    - replicasets
+    - replicationcontrollers
+    - resourcequotas
+    - services
+    - statefulsets
+    - storageclasses
+    - validatingwebhookconfigurations
+    - volumeattachments
   resources:
     requests: {cpu: 10m, memory: 64Mi}
     limits: {memory: 192Mi}
@@ -73,6 +102,9 @@ grafana:
     requests: {cpu: 50m, memory: 384Mi}
     limits: {memory: 768Mi}
   sidecar:
+    # Dashboards and data sources come from ConfigMaps only, not Secrets.
+    dashboards: {resource: configmap}
+    datasources: {resource: configmap}
     resources:
       requests: {cpu: 10m, memory: 96Mi}
       limits: {memory: 192Mi}

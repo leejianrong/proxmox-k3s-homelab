@@ -2,6 +2,14 @@
 controller:
   type: deployment
   replicas: 1
+  # The root filesystem is read-only, so its working files go here.
+  volumes:
+    extra:
+      - {name: tmp, emptyDir: {}}
+global:
+  podSecurityContext:
+    runAsNonRoot: true
+    seccompProfile: {type: RuntimeDefault}
 rbac:
   # The chart's default also grants read access to every Secret.
   rules:
@@ -13,9 +21,13 @@ rbac:
       resources: [namespaces]
       verbs: [get, list, watch]
 alloy:
+  mounts:
+    extra:
+      - {name: tmp, mountPath: /tmp}
   securityContext:
     runAsNonRoot: true
     runAsUser: 473
+    readOnlyRootFilesystem: true
     allowPrivilegeEscalation: false
     capabilities: {drop: [ALL]}
     seccompProfile: {type: RuntimeDefault}

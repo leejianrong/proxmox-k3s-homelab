@@ -5,3 +5,6 @@ updates:
     directory: /
     schedule:
       interval: monthly
+    # Wait a week, so a bad release is likely to be caught first.
+    cooldown:
+      default-days: 7

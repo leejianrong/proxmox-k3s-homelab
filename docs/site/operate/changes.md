@@ -17,6 +17,15 @@ git switch main && git pull
 
 A new file needs `git add` before the commit.
 
+## Scans
+
+The `check` job also runs `zizmor` on the CI workflows and `trivy` on every
+manifest and rendered chart. A high or critical finding blocks the merge. Run the
+manifest scan yourself with `make scan` (needs `trivy` and `helm`).
+
+To accept a finding, add it to `.trivyignore.yaml` with the file it applies to and
+the reason.
+
 ## What GitHub enforces
 
 | Rule | This repo | Guestbook |
