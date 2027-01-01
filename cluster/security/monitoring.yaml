@@ -1,0 +1,45 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: monitoring
+  labels:
+    pod-security.kubernetes.io/enforce: restricted
+  annotations:
+    argocd.argoproj.io/sync-options: Prune=false,Delete=false
+---
+# node-exporter reads the host's disks and network, which no level below allows.
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: node-exporter
+  labels:
+    pod-security.kubernetes.io/enforce: privileged
+  annotations:
+    argocd.argoproj.io/sync-options: Prune=false,Delete=false
+---
+apiVersion: v1
+kind: LimitRange
+metadata:
+  name: defaults
+  namespace: monitoring
+spec:
+  limits:
+    - type: Container
+      defaultRequest: {cpu: 25m, memory: 64Mi}
+      default: {memory: 256Mi}
+---
+# The data stores answer only inside the namespace. Grafana is reached with
+# port-forward, and the operator stays open for the API server.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: data-stores
+  namespace: monitoring
+spec:
+  podSelector:
+    matchExpressions:
+      - {key: app.kubernetes.io/name, operator: In, values: [prometheus, alertmanager, loki, grafana]}
+  policyTypes: [Ingress]
+  ingress:
+    - from:
+        - podSelector: {}
