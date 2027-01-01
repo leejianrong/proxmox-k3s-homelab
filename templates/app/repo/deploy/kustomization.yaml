@@ -1,0 +1,10 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: myapp
+resources:
+  - app.yaml
+  - networkpolicy.yaml
+# A release changes this line. Never use "latest".
+images:
+  - name: ghcr.io/leejianrong/myapp
+    newTag: "0.1.0"

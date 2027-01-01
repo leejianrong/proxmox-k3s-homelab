@@ -1,0 +1,48 @@
+# Optional PostgreSQL. To use it: add this file to kustomization.yaml, give the
+# app DATABASE_URL from the Secret myapp-db-app (key uri), and add an egress
+# rule in networkpolicy.yaml to pods labelled cnpg.io/cluster=myapp-db on 5432.
+apiVersion: postgresql.cnpg.io/v1
+kind: Cluster
+metadata:
+  name: myapp-db
+  annotations:
+    argocd.argoproj.io/sync-options: Prune=false,Delete=false
+spec:
+  instances: 1
+  imageName: ghcr.io/cloudnative-pg/postgresql:17.12-202612280809-minimal-trixie@sha256:9f6f30c5471cb84b79178a22c199ab0849dab41f2a167d7b454678b376a5cc8e
+  bootstrap:
+    initdb: {database: myapp, owner: myapp}
+  storage: {size: 5Gi, storageClass: local-path}
+  resources:
+    requests: {cpu: 100m, memory: 256Mi}
+    limits: {memory: 512Mi}
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: myapp-db
+spec:
+  podSelector:
+    matchLabels: {cnpg.io/cluster: myapp-db}
+  policyTypes: [Ingress]
+  ingress:
+    - from:
+        - podSelector:
+            matchLabels: {app: myapp}
+        - podSelector:
+            matchLabels: {cnpg.io/cluster: myapp-db}
+      ports:
+        - {port: 5432, protocol: TCP}
+    - from:
+        - podSelector:
+            matchLabels: {cnpg.io/cluster: myapp-db}
+        - namespaceSelector:
+            matchLabels: {kubernetes.io/metadata.name: cnpg-system}
+      ports:
+        - {port: 8000, protocol: TCP}
+        - {port: 5432, protocol: TCP}
+    - from:
+        - namespaceSelector:
+            matchLabels: {kubernetes.io/metadata.name: monitoring}
+      ports:
+        - {port: 9187, protocol: TCP}
