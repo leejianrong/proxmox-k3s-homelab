@@ -1,0 +1,20 @@
+# Grafana's password (sealed) and the extra things to scrape.
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: monitoring-config
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/leejianrong/proxmox-k3s-homelab
+    targetRevision: main
+    path: cluster/monitoring
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: monitoring
+  syncPolicy:
+    automated: {prune: true, selfHeal: true}
+    syncOptions: [SkipDryRunOnMissingResource=true]
+    # The monitor types arrive with the prometheus entry.
+    retry: {limit: 5, backoff: {duration: 30s, factor: 2}}

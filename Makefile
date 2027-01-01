@@ -7,7 +7,7 @@ FOR ?= 8h
 URL ?= http://guestbook.home.arpa/api/messages
 TIME ?= 90
 
-.PHONY: help status headlamp headlamp-token verify node-health node-config tunnel-test tunnel-test-down rollout-check argocd argocd-password argocd-install sealed-key-backup sealed-key-check sealed-key-restore docs docs-build check hooks
+.PHONY: help status headlamp headlamp-token verify node-health node-config tunnel-test tunnel-test-down rollout-check argocd argocd-password argocd-install grafana grafana-password sealed-key-backup sealed-key-check sealed-key-restore docs docs-build check hooks
 
 help: ## List the commands
 	@awk -F':.*## ' '/^[a-z0-9-]+:.*## /{printf "  make %-18s %s\n", $$1, $$2}' $(MAKEFILE_LIST)
@@ -45,6 +45,12 @@ argocd: ## Open the Argo CD tunnel
 
 argocd-password: ## Get the first Argo CD admin password
 	@scripts/argocd.sh password
+
+grafana: ## Open the Grafana tunnel
+	@scripts/grafana.sh open
+
+grafana-password: ## Get the Grafana admin password
+	@scripts/grafana.sh password
 
 argocd-install: ## Install Argo CD and point it at cluster/apps/ on GitHub
 	helm upgrade --install argocd argo-cd --repo https://argoproj.github.io/argo-helm \
