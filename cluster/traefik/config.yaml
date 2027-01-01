@@ -1,0 +1,19 @@
+# Changes K3s's bundled Traefik. One Traefik on every node, each answering only
+# for its own node, so apps see the visitor's real address whichever node the
+# name points at. Access logs go to Loki. Request headers are not logged.
+apiVersion: helm.cattle.io/v1
+kind: HelmChartConfig
+metadata:
+  name: traefik
+  namespace: kube-system
+spec:
+  valuesContent: |-
+    deployment:
+      kind: DaemonSet
+    service:
+      spec:
+        externalTrafficPolicy: Local
+    updateStrategy:
+      rollingUpdate: {maxUnavailable: 1, maxSurge: 0}
+    accessLog:
+      enabled: true
