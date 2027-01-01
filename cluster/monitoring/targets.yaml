@@ -1,0 +1,24 @@
+# What to scrape beyond the cluster's own parts.
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: guestbook
+  namespace: monitoring
+spec:
+  namespaceSelector: {matchNames: [guestbook]}
+  selector: {matchLabels: {app: guestbook}}
+  endpoints:
+    - port: internal
+---
+apiVersion: monitoring.coreos.com/v1
+kind: PodMonitor
+metadata:
+  name: postgres
+  namespace: monitoring
+spec:
+  namespaceSelector: {any: true}
+  selector:
+    matchExpressions:
+      - {key: cnpg.io/cluster, operator: Exists}
+  podMetricsEndpoints:
+    - port: metrics
