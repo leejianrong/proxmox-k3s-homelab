@@ -17,9 +17,25 @@ nav = [
   { "Concepts" = ["concepts/index.md", "concepts/gitops.md", "concepts/sealed-secrets.md"] },
 ]
 
+# Markdown copies of the pages for coding agents: llms.txt is the index,
+# llms-full.txt is every page in one file.
+[project.plugins.llmstxt]
+full_output = "llms-full.txt"
+markdown_description = """
+Reference for a K3s homelab on Proxmox: how it is built, how to change it, and
+how to run apps on it. Changes reach the cluster through pull requests and Argo CD.
+"""
+
+[project.plugins.llmstxt.sections]
+"Start" = ["index.md"]
+"Build" = ["build/*.md"]
+"Operate" = ["operate/*.md"]
+"Concepts" = ["concepts/*.md"]
+
 [project.theme]
 language = "en"
 features = [
+  "content.action.copy",
   "content.code.copy",
   "navigation.tabs",
   "navigation.sections",
