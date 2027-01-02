@@ -6,3 +6,13 @@ metadata:
     pod-security.kubernetes.io/enforce: restricted
   annotations:
     argocd.argoproj.io/sync-options: Prune=false,Delete=false
+---
+# It holds a login only. No pod belongs here.
+apiVersion: v1
+kind: ResourceQuota
+metadata:
+  name: ceiling
+  namespace: claude-access
+spec:
+  hard:
+    pods: "0"

@@ -16,6 +16,29 @@ make grafana-password
 Sign in as `admin`. Start with the dashboards under **Kubernetes / Compute
 Resources**.
 
+## See how each app is doing
+
+In Grafana, open **Dashboards**, then **Apps**. It shows requests, response times
+and errors for each app, memory and restarts for each namespace, and whether Argo
+CD has each app in sync and healthy.
+
+The traffic numbers come from Traefik, so they cover only requests that arrive
+through it. Apps appear under names like `guestbook-guestbook-http@kubernetes`
+(namespace, service, port). The dashboard is the file
+`cluster/monitoring/apps-dashboard.yaml`.
+
+## Traefik settings
+
+K3s installs Traefik. `cluster/traefik/config.yaml` changes it:
+
+- One Traefik on every node, each answering only for its own node. Apps see the
+  visitor's real address whichever node a name points at.
+- Every request is logged, without its headers. Search `{namespace="kube-system"}`.
+- Finer response-time steps, and memory and CPU requests.
+
+A change to that file makes K3s upgrade Traefik, and web apps drop requests for a
+few seconds.
+
 ## Search logs
 
 In **Explore**, choose the Loki data source and enter a query:

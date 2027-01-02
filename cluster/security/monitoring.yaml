@@ -28,7 +28,7 @@ spec:
       defaultRequest: {cpu: 25m, memory: 64Mi}
       default: {memory: 256Mi}
 ---
-# The data stores answer only inside the namespace. Grafana is reached with
+# The data stores and collectors answer only inside the namespace. Grafana is reached with
 # port-forward, and the operator stays open for the API server.
 apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy
@@ -38,8 +38,46 @@ metadata:
 spec:
   podSelector:
     matchExpressions:
-      - {key: app.kubernetes.io/name, operator: In, values: [prometheus, alertmanager, loki, grafana]}
+      - {key: app.kubernetes.io/name, operator: In, values: [prometheus, alertmanager, loki, grafana, alloy, kube-state-metrics]}
   policyTypes: [Ingress]
   ingress:
     - from:
         - podSelector: {}
+---
+# The most this namespace can take from the cluster, with room for an update.
+apiVersion: v1
+kind: ResourceQuota
+metadata:
+  name: ceiling
+  namespace: monitoring
+spec:
+  hard:
+    pods: "15"
+    requests.cpu: "1"
+    requests.memory: 3Gi
+    limits.memory: 8Gi
+    requests.storage: 25Gi
+---
+apiVersion: v1
+kind: LimitRange
+metadata:
+  name: defaults
+  namespace: node-exporter
+spec:
+  limits:
+    - type: Container
+      defaultRequest: {cpu: 10m, memory: 32Mi}
+      default: {memory: 96Mi}
+---
+# One pod per node, with room for more nodes.
+apiVersion: v1
+kind: ResourceQuota
+metadata:
+  name: ceiling
+  namespace: node-exporter
+spec:
+  hard:
+    pods: "6"
+    requests.cpu: "200m"
+    requests.memory: 256Mi
+    limits.memory: 768Mi
