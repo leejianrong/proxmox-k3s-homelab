@@ -16,6 +16,8 @@ loki:
     retention_enabled: true
     delete_request_store: filesystem
 singleBinary:
+  # Loki never calls the Kubernetes API.
+  automountServiceAccountToken: false
   replicas: 1
   persistence: {size: 10Gi, storageClass: local-path}
   resources:
