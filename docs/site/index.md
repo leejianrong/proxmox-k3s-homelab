@@ -16,3 +16,15 @@ VMs on `pve01`:
 </div>
 
 Start with the [build order](build/index.md).
+
+## For coding agents
+
+The site is also published as Markdown. Give an agent one of these links.
+
+| File | Contains |
+|---|---|
+| [llms.txt](https://leejianrong.github.io/proxmox-k3s-homelab/llms.txt) | A list of every page with a link to its Markdown copy |
+| [llms-full.txt](https://leejianrong.github.io/proxmox-k3s-homelab/llms-full.txt) | All pages in one file |
+
+The label above each command block, such as `workstation` or `k3s-server-01`,
+says where to run it.
