@@ -1,0 +1,39 @@
+# myapp may deploy into its own namespace only, and nothing cluster-wide.
+# Its repo cannot change the limits the platform sets on that namespace.
+apiVersion: argoproj.io/v1alpha1
+kind: AppProject
+metadata:
+  name: myapp
+  namespace: argocd
+  annotations:
+    argocd.argoproj.io/sync-wave: "-1"
+spec:
+  sourceRepos:
+    - REPO_URL
+  destinations:
+    - server: https://kubernetes.default.svc
+      namespace: myapp
+  namespaceResourceBlacklist:
+    - {group: "", kind: ResourceQuota}
+    - {group: "", kind: LimitRange}
+    - {group: rbac.authorization.k8s.io, kind: Role}
+    - {group: rbac.authorization.k8s.io, kind: RoleBinding}
+---
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: myapp
+  namespace: argocd
+spec:
+  project: myapp
+  source:
+    repoURL: REPO_URL
+    targetRevision: main
+    path: deploy
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: myapp
+  syncPolicy:
+    automated: {prune: true, selfHeal: true}
+    # The namespace arrives with the security entry.
+    retry: {limit: 5, backoff: {duration: 30s, factor: 2}}
