@@ -77,7 +77,7 @@ the switch. Each run replaces what the last one copied.
         read -r url
         pg_dump -Fc "$url" |
           pg_restore -U postgres -d myapp --clean --if-exists \
-            --no-owner --no-privileges --role=myapp --exit-on-error'
+            --no-owner --no-privileges --role=myapp --single-transaction'
     ```
 
 === "PostgreSQL in Compose on a droplet"
@@ -89,13 +89,52 @@ the switch. Each run replaces what the last one copied.
     ssh myapp-droplet 'cd /srv/myapp && docker compose exec -T postgres pg_dump -Fc -U myapp myapp' |
       kubectl --context k3s-homelab -n myapp exec -i myapp-db-1 -c postgres -- \
         pg_restore -U postgres -d myapp --clean --if-exists \
-          --no-owner --no-privileges --role=myapp --exit-on-error
+          --no-owner --no-privileges --role=myapp --single-transaction
     ```
 
-If your database has more than one instance, run this against the primary. Find
-it with `kubectl -n myapp get cluster`. A database that uses PostgreSQL
-extensions may stop here, because the extension has to be created first by the
-`postgres` user.
+If your database has more than one instance, run this against the primary,
+shown by `kubectl -n myapp get cluster`. The copy is all or nothing: a run that
+fails changes nothing.
+
+### If it fails on an extension
+
+Common extensions such as `pg_trgm` copy with no extra work. Others stop with
+`permission denied to create extension`, because only the `postgres` user may
+create them. Create each one once as `postgres`, then leave it out of the copy.
+The examples use `pageinspect`.
+
+```bash { .workstation title="workstation" }
+kubectl --context k3s-homelab -n myapp exec -i myapp-db-1 -c postgres -- \
+  psql -U postgres -d myapp -c 'create extension pageinspect'
+```
+
+Save the dump inside the database pod. For a droplet, replace the first command
+with your `ssh ... pg_dump` line, and redirect it into the same file with
+`kubectl ... exec -i ... -- sh -c 'cat > /var/lib/postgresql/data/source.dump'`.
+
+```bash { .workstation title="workstation" }
+read -rs SOURCE_URL    # paste the connection string, then press Enter
+printf '%s\n' "$SOURCE_URL" |
+  kubectl --context k3s-homelab -n myapp exec -i myapp-db-1 -c postgres -- \
+    sh -c 'read -r url; pg_dump -Fc "$url" > /var/lib/postgresql/data/source.dump'
+```
+
+Restore everything except that extension. For more than one, use
+`grep -vwE 'first|second'`.
+
+```bash { .workstation title="workstation" }
+kubectl --context k3s-homelab -n myapp exec -i myapp-db-1 -c postgres -- sh -c '
+  cd /var/lib/postgresql/data
+  pg_restore -l source.dump | grep -vw pageinspect > restore.list &&
+  pg_restore -L restore.list -U postgres -d myapp --clean --if-exists \
+    --no-owner --no-privileges --role=myapp --single-transaction source.dump &&
+  rm source.dump restore.list'
+```
+
+If the error says an extension is not available, the database image does not
+include it. The template uses a `minimal` image. Use a `standard` image for
+`vector`, or a PostGIS image for `postgis`, by changing `imageName` in
+`database.yaml`.
 
 ## 4. Compare the row counts
 
