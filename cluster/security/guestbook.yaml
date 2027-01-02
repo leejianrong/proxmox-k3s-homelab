@@ -20,5 +20,5 @@ spec:
   hard:
     pods: "12"
     requests.cpu: "1"
-    requests.memory: 1Gi
-    limits.memory: 3Gi
+    requests.memory: 1536Mi
+    limits.memory: 4Gi
