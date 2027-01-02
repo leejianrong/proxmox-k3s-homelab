@@ -7,7 +7,7 @@ FOR ?= 8h
 URL ?= http://guestbook.home.arpa/api/messages
 TIME ?= 90
 
-.PHONY: help status headlamp headlamp-token verify node-health node-config tunnel-test tunnel-test-down rollout-check argocd argocd-password argocd-install grafana grafana-password sealed-key-backup sealed-key-check sealed-key-restore docs docs-build check scan hooks
+.PHONY: help status headlamp headlamp-token verify node-health node-config tunnel-test tunnel-test-down rollout-check argocd argocd-password argocd-install grafana grafana-password sealed-key-backup sealed-key-check sealed-key-restore trigram-secrets docs docs-build check scan hooks
 
 help: ## List the commands
 	@awk -F':.*## ' '/^[a-z0-9-]+:.*## /{printf "  make %-18s %s\n", $$1, $$2}' $(MAKEFILE_LIST)
@@ -66,6 +66,9 @@ sealed-key-check: ## Prove the saved key opens a new SealedSecret
 
 sealed-key-restore: ## Put the saved key into a rebuilt cluster
 	@scripts/sealed-key.sh restore
+
+trigram-secrets: ## Copy Trigram's secrets from Dopbase into the cluster
+	@scripts/trigram-secrets.sh
 
 docs: ## Preview the docs site on this PC
 	@scripts/docs-serve.sh

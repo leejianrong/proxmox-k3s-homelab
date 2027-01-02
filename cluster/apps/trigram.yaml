@@ -1,0 +1,44 @@
+# Trigram may deploy into its own namespace only, and nothing cluster-wide.
+# Its repo cannot change the limits the platform sets on that namespace.
+apiVersion: argoproj.io/v1alpha1
+kind: AppProject
+metadata:
+  name: trigram
+  namespace: argocd
+  annotations:
+    argocd.argoproj.io/sync-wave: "-1"
+spec:
+  sourceRepos:
+    - https://github.com/leejianrong/trigram
+  destinations:
+    - server: https://kubernetes.default.svc
+      namespace: trigram
+  namespaceResourceBlacklist:
+    - {group: "", kind: ResourceQuota}
+    - {group: "", kind: LimitRange}
+    - {group: rbac.authorization.k8s.io, kind: Role}
+    - {group: rbac.authorization.k8s.io, kind: RoleBinding}
+---
+# The app's own repo holds the chart and the version. The namespace is in
+# cluster/security/, and the secrets come from scripts/trigram-secrets.sh.
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: trigram
+  namespace: argocd
+spec:
+  project: trigram
+  source:
+    repoURL: https://github.com/leejianrong/trigram
+    targetRevision: main
+    path: deploy/helm/trigram
+    helm:
+      releaseName: trigram
+      valueFiles: [values-homelab.yaml]
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: trigram
+  syncPolicy:
+    automated: {prune: true, selfHeal: true}
+    # The namespace arrives with the security entry.
+    retry: {limit: 5, backoff: {duration: 30s, factor: 2}}

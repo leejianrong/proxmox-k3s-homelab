@@ -1,5 +1,6 @@
 # What an app repo may touch. An app repo controls what Argo CD applies for it,
-# so it only gets its own namespace. Add each new app to all three lists.
+# so it only gets its own namespace. This project is the guestbook's. Give each
+# new app its own project, as trigram.yaml does.
 apiVersion: argoproj.io/v1alpha1
 kind: AppProject
 metadata:
