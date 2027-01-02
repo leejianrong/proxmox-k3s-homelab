@@ -13,7 +13,7 @@ extra_css = ["assets/extra.css"]
 nav = [
   { "Home" = "index.md" },
   { "Build" = ["build/index.md", "build/proxmox.md", "build/vms.md", "build/k3s.md", "build/kubectl.md", "build/headlamp.md", "build/first-app.md", "build/argocd.md", "build/sealed-secrets.md", "build/postgres.md", "build/monitoring.md"] },
-  { "Operate" = ["operate/changes.md", "operate/add-an-app.md", "operate/checks.md", "operate/security.md", "operate/commands.md", "operate/claude-access.md"] },
+  { "Operate" = ["operate/changes.md", "operate/add-an-app.md", "operate/migrate-an-app.md", "operate/checks.md", "operate/security.md", "operate/commands.md", "operate/claude-access.md"] },
   { "Concepts" = ["concepts/index.md", "concepts/gitops.md", "concepts/sealed-secrets.md"] },
 ]
 

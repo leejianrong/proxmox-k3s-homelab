@@ -41,8 +41,6 @@ including the extra pod that runs during an update. Open a pull request as in
 
 If the app keeps its manifests somewhere other than `deploy/`, or uses Helm, edit
 the `source` in `cluster/apps/myapp.yaml`.
-[Trigram's](https://github.com/leejianrong/proxmox-k3s-homelab/blob/main/cluster/apps/trigram.yaml)
-uses Helm.
 
 ## Secrets
 
@@ -50,7 +48,7 @@ uses Helm.
 |---|---|---|
 | Database password | Only in the cluster | CloudNativePG makes `myapp-db-app` |
 | Used only inside the cluster | Git, sealed | [Sealed Secrets](../build/sealed-secrets.md) |
-| Works from the internet (bots, storage keys, webhooks) | Dopbase | A script, such as `scripts/trigram-secrets.sh` |
+| Works from the internet (bots, storage keys, webhooks) | Dopbase | A script that reads Dopbase and creates the Secret |
 
 Never put a plain Secret in git. The checks refuse it.
 
@@ -65,3 +63,6 @@ Logs reach Grafana with no setup. Search for `{namespace="myapp"}`. CPU and
 memory show in the Kubernetes dashboards. For the app's own metrics, add a
 PodMonitor to `cluster/monitoring/targets.yaml` and let the `monitoring`
 namespace reach the metrics port.
+
+To bring over an app that already runs somewhere else, see
+[Move an app](migrate-an-app.md).
