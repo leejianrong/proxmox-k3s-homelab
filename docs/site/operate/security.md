@@ -29,7 +29,6 @@ kubectl --context k3s-homelab get resourcequota -A
 |---|---|
 | App namespaces | Traefik, and the monitoring namespace for metrics |
 | `monitoring` | Data stores and collectors: only the same namespace. The operator: anyone |
-| `db-demo` | The same namespace, the database operator, Prometheus |
 | `cnpg-system` | The webhook port: anyone. Metrics: monitoring |
 | `argocd` | The chart's rules. The web server and metrics ports are open inside the cluster |
 | `headlamp`, `default` | Nothing |
