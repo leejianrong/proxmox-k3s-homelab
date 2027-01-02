@@ -18,3 +18,16 @@ spec:
     - type: Container
       defaultRequest: {cpu: 25m, memory: 64Mi}
       default: {memory: 256Mi}
+---
+# The most this namespace can take from the cluster, with room for an update.
+apiVersion: v1
+kind: ResourceQuota
+metadata:
+  name: ceiling
+  namespace: argocd
+spec:
+  hard:
+    pods: "10"
+    requests.cpu: "1"
+    requests.memory: 1Gi
+    limits.memory: 3Gi
